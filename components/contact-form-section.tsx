@@ -1,62 +1,86 @@
 "use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import type React from "react"
+
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { MessageSquare, Send, MessageCircle, Phone } from "lucide-react"
+import { Send } from "lucide-react"
+import { MapPin } from "lucide-react"
 
 export function ContactFormSection() {
-  return (
-    <section className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Contact Form */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="font-serif text-2xl flex items-center gap-3">
-                  <MessageSquare className="h-6 w-6 text-primary" />
-                  Свържете се с нас
-                </CardTitle>
-                <p className="text-muted-foreground">Изпратете ни съобщение и ще се свържем с вас възможно най-скоро</p>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="firstName">Име *</Label>
-                    <Input id="firstName" placeholder="Вашето име" required />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="lastName">Фамилия *</Label>
-                    <Input id="lastName" placeholder="Вашата фамилия" required />
-                  </div>
-                </div>
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: "",
+  })
 
-                <div className="space-y-2">
-                  <Label htmlFor="email">Имейл адрес *</Label>
-                  <Input id="email" type="email" placeholder="your.email@example.com" required />
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    // Handle form submission
+    console.log("Form submitted:", formData)
+  }
+
+  const handleChange = (field: string, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }))
+  }
+
+  return (
+    <section className="py-20 bg-white">
+      <div className="container mx-auto px-4">
+        <div className="grid lg:grid-cols-2 gap-12">
+          {/* Contact Form */}
+          <Card className="border-accent/20">
+            <CardHeader>
+              <CardTitle className="text-2xl text-primary">Свържете се с нас</CardTitle>
+              <p className="text-muted-foreground">Изпратете ни съобщение и ще се свържем с вас възможно най-скоро</p>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="name">Име *</Label>
+                    <Input
+                      id="name"
+                      value={formData.name}
+                      onChange={(e) => handleChange("name", e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="email">Имейл *</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => handleChange("email", e.target.value)}
+                      required
+                    />
+                  </div>
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="phone">Телефон</Label>
-                  <Input id="phone" type="tel" placeholder="+357 XXX XXX" />
+                  <Input id="phone" value={formData.phone} onChange={(e) => handleChange("phone", e.target.value)} />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="topic">Тема на запитването *</Label>
-                  <Select>
+                  <Label htmlFor="subject">Тема *</Label>
+                  <Select onValueChange={(value) => handleChange("subject", value)}>
                     <SelectTrigger>
                       <SelectValue placeholder="Изберете тема" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="enrollment">Записване на ученик</SelectItem>
-                      <SelectItem value="curriculum">Учебна програма</SelectItem>
-                      <SelectItem value="events">События и дейности</SelectItem>
-                      <SelectItem value="fees">Такси и плащания</SelectItem>
-                      <SelectItem value="schedule">Разписание</SelectItem>
+                      <SelectItem value="enrollment">Записване</SelectItem>
+                      <SelectItem value="information">Информация</SelectItem>
+                      <SelectItem value="events">События</SelectItem>
+                      <SelectItem value="partnership">Партньорство</SelectItem>
                       <SelectItem value="other">Друго</SelectItem>
                     </SelectContent>
                   </Select>
@@ -66,84 +90,67 @@ export function ContactFormSection() {
                   <Label htmlFor="message">Съобщение *</Label>
                   <Textarea
                     id="message"
-                    placeholder="Опишете вашето запитване подробно..."
-                    className="min-h-[120px]"
+                    rows={5}
+                    value={formData.message}
+                    onChange={(e) => handleChange("message", e.target.value)}
                     required
                   />
                 </div>
 
-                <Button className="w-full" size="lg">
-                  <Send className="h-4 w-4 mr-2" />
+                <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
+                  <Send className="mr-2 h-4 w-4" />
                   Изпрати съобщение
                 </Button>
+              </form>
+            </CardContent>
+          </Card>
+
+          {/* Map and Additional Info */}
+          <div className="space-y-8">
+            <Card className="border-accent/20">
+              <CardHeader>
+                <CardTitle className="text-xl text-primary">Как да ни намерите</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="aspect-video bg-muted rounded-lg flex items-center justify-center mb-4">
+                  <div className="text-center text-muted-foreground">
+                    <MapPin className="h-12 w-12 mx-auto mb-2" />
+                    <p>Интерактивна карта</p>
+                    <p className="text-sm">Epaminonda 7, Nicosia 1076, Cyprus</p>
+                  </div>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  Училището се намира в центъра на Никозия, лесно достъпно с обществен транспорт. Има паркинг в близост
+                  до сградата.
+                </p>
               </CardContent>
             </Card>
 
-            {/* Map and Additional Contact Options */}
-            <div className="space-y-6">
-              {/* Interactive Map */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="font-serif text-xl">Намерете ни</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="aspect-video bg-muted rounded-lg flex items-center justify-center mb-4">
-                    <div className="text-center">
-                      <MessageSquare className="h-12 w-12 text-muted-foreground mx-auto mb-2" />
-                      <p className="text-muted-foreground">Интерактивна карта</p>
-                      <p className="text-sm text-muted-foreground">Epaminonda 7, Nicosia 1076</p>
-                    </div>
-                  </div>
-                  <Button variant="outline" className="w-full bg-transparent">
-                    Отвори в Google Maps
-                  </Button>
-                </CardContent>
-              </Card>
-
-              {/* Quick Contact Options */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="font-serif text-xl">Бързи опции за контакт</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <Button variant="outline" className="w-full justify-start bg-transparent" size="lg">
-                    <MessageCircle className="h-5 w-5 mr-3 text-green-600" />
-                    WhatsApp чат
-                  </Button>
-                  <Button variant="outline" className="w-full justify-start bg-transparent" size="lg">
-                    <MessageSquare className="h-5 w-5 mr-3 text-blue-600" />
-                    Facebook Messenger
-                  </Button>
-                  <Button variant="outline" className="w-full justify-start bg-transparent" size="lg">
-                    <Phone className="h-5 w-5 mr-3 text-primary" />
-                    Обади се директно
-                  </Button>
-                </CardContent>
-              </Card>
-
-              {/* Office Hours */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="font-serif text-xl">Работно време</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Неделя</span>
-                      <span className="font-medium">09:00 - 15:00</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Понеделник - Петък</span>
-                      <span className="font-medium">По договаряне</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Събота</span>
-                      <span className="font-medium">Затворено</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+            <Card className="border-accent/20">
+              <CardHeader>
+                <CardTitle className="text-xl text-primary">Често задавани въпроси</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <h4 className="font-semibold text-primary mb-2">Кога са часовете?</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Часовете се провеждат в събота и неделя от 9:00 до 13:00 часа.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-primary mb-2">Какви са таксите?</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Месечната такса е 50 евро на дете. Включва всички учебни материали.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-primary mb-2">Има ли възрастови ограничения?</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Приемаме деца от 4 до 14 години в различни възрастови групи.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </div>

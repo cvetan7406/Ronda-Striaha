@@ -5,17 +5,20 @@ export default function GalleryPage() {
   return (
     <main className="min-h-screen">
       <Navigation />
-      <div className="py-20 bg-gradient-to-br from-background to-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="font-serif font-bold text-4xl md:text-5xl mb-6 text-foreground">Галерия</h1>
-            <p className="text-lg md:text-xl leading-relaxed text-muted-foreground max-w-3xl mx-auto">
-              Разгледайте най-хубавите моменти от живота на нашето училище
-            </p>
+      <div className="pt-16">
+        <section className="py-20 bg-white">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto text-center">
+              <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary mb-6">Галерия</h1>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Разгледайте моментите от живота на нашето училище - празници, уроци, работилници и много други
+                незабравими спомени
+              </p>
+            </div>
           </div>
-        </div>
+        </section>
+        <GallerySection />
       </div>
-      <GallerySection />
     </main>
   )
 }

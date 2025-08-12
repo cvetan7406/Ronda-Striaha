@@ -6,8 +6,10 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen">
       <Navigation />
-      <ContactHeroSection />
-      <ContactFormSection />
+      <div className="pt-16">
+        <ContactHeroSection />
+        <ContactFormSection />
+      </div>
     </main>
   )
 }

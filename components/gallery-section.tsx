@@ -1,171 +1,146 @@
 "use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { useState } from "react"
+import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Camera, ImageIcon, Palette, Eye, Download } from "lucide-react"
-import { useState } from "react"
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
+import { Expand, Calendar } from "lucide-react"
+import Image from "next/image"
 
 export function GallerySection() {
-  const [selectedAlbum, setSelectedAlbum] = useState("all")
+  const [selectedCategory, setSelectedCategory] = useState("all")
 
-  const albums = [
+  const categories = [
+    { id: "all", name: "Всички" },
+    { id: "events", name: "События" },
+    { id: "classes", name: "Часове" },
+    { id: "celebrations", name: "Празници" },
+    { id: "workshops", name: "Работилници" },
+  ]
+
+  const galleryItems = [
     {
-      id: "first-day",
+      id: 1,
       title: "Първи учебен ден",
-      description: "Вълнуващи моменти от началото на учебната година",
-      count: 45,
-      cover: "/first-day-bulgarian-children.png",
-      category: "Събития",
+      category: "events",
+      date: "15 септември 2024",
+      image: "/first-day-bulgarian-children.png",
+      description: "Тържествено откриване на новата учебна година",
     },
     {
-      id: "christmas",
+      id: 2,
       title: "Коледно тържество",
-      description: "Магията на българската Коледа в нашето училище",
-      count: 62,
-      cover: "/bulgarian-christmas-children.png",
-      category: "Празници",
+      category: "celebrations",
+      date: "20 декември 2023",
+      image: "/bulgarian-christmas-children.png",
+      description: "Коледна програма с песни и танци",
     },
     {
-      id: "awakening",
+      id: 3,
       title: "Ден на народните будители",
-      description: "Почит към българските възрожденци",
-      count: 38,
-      cover: "/national-awakening-day-bulgarian-students.png",
-      category: "Национални",
+      category: "celebrations",
+      date: "1 ноември 2024",
+      image: "/national-awakening-day-bulgarian-students.png",
+      description: "Честване на българските просветители",
     },
     {
-      id: "easter",
+      id: 4,
       title: "Великденски работилници",
-      description: "Боядисване на яйца и великденски традиции",
-      count: 54,
-      cover: "/easter-workshop-children-bulgarian.png",
-      category: "Работилници",
+      category: "workshops",
+      date: "25 март 2024",
+      image: "/easter-workshop-children-bulgarian.png",
+      description: "Боядисване на великденски яйца",
     },
     {
-      id: "classroom",
-      title: "Виртуална обиколка",
-      description: "360° панорама на нашите класни стаи",
-      count: 8,
-      cover: "/placeholder.svg?height=300&width=400",
-      category: "Виртуални",
-      special: true,
+      id: 5,
+      title: "Мартенички работилница",
+      category: "workshops",
+      date: "28 февруари 2024",
+      image: "/martenitsa-workshop-children.png",
+      description: "Изработване на традиционни мартенички",
     },
     {
-      id: "student-art",
-      title: "Нашето изкуство",
-      description: "Рисунки, стихове и проекти на учениците",
-      count: 127,
-      cover: "/placeholder.svg?height=300&width=400",
-      category: "Творчество",
+      id: 6,
+      title: "Урок по българска история",
+      category: "classes",
+      date: "10 октомври 2024",
+      image: "/bulgarian-history-lesson-children.png",
+      description: "Интерактивен урок за българските царе",
     },
   ]
 
-  const categories = ["Всички", "Събития", "Празници", "Национални", "Работилници", "Виртуални", "Творчество"]
-
-  const filteredAlbums =
-    selectedAlbum === "all"
-      ? albums
-      : albums.filter((album) => album.category.toLowerCase() === selectedAlbum.toLowerCase())
+  const filteredItems =
+    selectedCategory === "all" ? galleryItems : galleryItems.filter((item) => item.category === selectedCategory)
 
   return (
     <section className="py-20 bg-muted/30">
       <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="font-serif font-bold text-3xl md:text-4xl mb-4">Галерия</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Спомени от най-важните моменти в живота на нашето училище
-            </p>
-          </div>
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary mb-4">Галерия</h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">Моменти от живота на нашето училище</p>
 
           {/* Category Filter */}
-          <div className="flex flex-wrap gap-2 mb-12 justify-center">
+          <div className="flex flex-wrap justify-center gap-2 mb-8">
             {categories.map((category) => (
-              <Badge
-                key={category}
-                variant={
-                  selectedAlbum === (category === "Всички" ? "all" : category.toLowerCase()) ? "default" : "outline"
-                }
-                className="cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors px-4 py-2"
-                onClick={() => setSelectedAlbum(category === "Всички" ? "all" : category.toLowerCase())}
+              <Button
+                key={category.id}
+                variant={selectedCategory === category.id ? "default" : "outline"}
+                onClick={() => setSelectedCategory(category.id)}
+                className={selectedCategory === category.id ? "bg-primary" : ""}
               >
-                {category}
-              </Badge>
+                {category.name}
+              </Button>
             ))}
           </div>
+        </div>
 
-          {/* Albums Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {filteredAlbums.map((album) => (
-              <Card key={album.id} className="group hover:shadow-lg transition-all duration-300 overflow-hidden">
-                <div className="relative h-64">
-                  <img
-                    src={album.cover || "/placeholder.svg"}
-                    alt={album.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <Button variant="secondary" size="sm">
-                      <Eye className="h-4 w-4 mr-2" />
-                      Разгледай
-                    </Button>
-                  </div>
-                  <Badge variant={album.special ? "default" : "secondary"} className="absolute top-3 left-3">
-                    {album.category}
-                  </Badge>
-                  <Badge variant="outline" className="absolute top-3 right-3 bg-white/90">
-                    {album.count} снимки
-                  </Badge>
-                </div>
-                <CardContent className="p-6">
-                  <CardTitle className="font-serif text-lg mb-2">{album.title}</CardTitle>
-                  <p className="text-muted-foreground text-sm mb-4">{album.description}</p>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <Camera className="h-3 w-3" />
-                      <span>{album.count} снимки</span>
-                    </div>
-                    <Button variant="ghost" size="sm">
-                      <Download className="h-3 w-3 mr-1" />
-                      Изтегли
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          {/* Student Art Showcase */}
-          <Card className="bg-gradient-to-r from-purple-50 to-pink-50 border-purple-200">
-            <CardHeader className="text-center">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-purple-500 text-white mb-4">
-                <Palette className="h-8 w-8" />
-              </div>
-              <CardTitle className="font-serif text-2xl">Нашето изкуство</CardTitle>
-              <p className="text-muted-foreground">Творби на нашите талантливи ученици</p>
-            </CardHeader>
-            <CardContent className="p-8">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="relative aspect-square rounded-lg overflow-hidden">
-                    <img
-                      src={`/placeholder.svg?height=200&width=200&query=student artwork drawing ${i} bulgarian children`}
-                      alt={`Ученическо творчество ${i}`}
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredItems.map((item) => (
+            <Dialog key={item.id}>
+              <DialogTrigger asChild>
+                <Card className="border-accent/20 hover:shadow-lg transition-shadow duration-300 cursor-pointer group">
+                  <div className="aspect-square relative overflow-hidden rounded-t-lg">
+                    <Image
+                      src={item.image || "/placeholder.svg"}
+                      alt={item.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
+                      <Expand className="h-8 w-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    </div>
+                    <div className="absolute top-4 left-4">
+                      <Badge variant="secondary" className="bg-white/90 text-primary">
+                        {categories.find((cat) => cat.id === item.category)?.name}
+                      </Badge>
+                    </div>
                   </div>
-                ))}
-              </div>
-              <div className="text-center">
-                <Button size="lg" className="bg-purple-600 hover:bg-purple-700">
-                  <ImageIcon className="h-4 w-4 mr-2" />
-                  Виж всички творби
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+                  <CardContent className="p-4">
+                    <h3 className="font-semibold text-primary mb-2">{item.title}</h3>
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
+                      <Calendar className="h-4 w-4" />
+                      {item.date}
+                    </div>
+                    <p className="text-sm text-muted-foreground">{item.description}</p>
+                  </CardContent>
+                </Card>
+              </DialogTrigger>
+              <DialogContent className="max-w-4xl">
+                <div className="aspect-video relative overflow-hidden rounded-lg">
+                  <Image src={item.image || "/placeholder.svg"} alt={item.title} fill className="object-cover" />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-2xl font-bold text-primary mb-2">{item.title}</h3>
+                  <div className="flex items-center gap-2 text-muted-foreground mb-4">
+                    <Calendar className="h-4 w-4" />
+                    {item.date}
+                  </div>
+                  <p className="text-muted-foreground">{item.description}</p>
+                </div>
+              </DialogContent>
+            </Dialog>
+          ))}
         </div>
       </div>
     </section>

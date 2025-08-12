@@ -1,63 +1,45 @@
 "use client"
 
-import { useLanguage } from "@/lib/language-context"
-import { Card, CardContent } from "@/components/ui/card"
-import { Calendar, Camera, Heart } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
+import { Calendar, User } from "lucide-react"
 
 export function NewsHeroSection() {
-  const { t } = useLanguage()
-
   return (
-    <section className="py-20 bg-gradient-to-br from-background to-muted/30">
+    <section className="py-20 bg-gradient-to-br from-primary/5 to-accent/5">
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          {/* Hero Badge */}
-          <div className="inline-flex items-center gap-2 bg-primary/10 rounded-full px-6 py-2 mb-8">
-            <Heart className="h-4 w-4 text-primary" />
-            <span className="text-sm font-medium text-primary">Спомени за цял живот</span>
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary mb-6">Новини и събития</h1>
+            <p className="text-lg text-muted-foreground">Следете най-новите събития от живота на нашето училище</p>
           </div>
 
-          {/* Main Heading */}
-          <h1 className="font-serif font-bold text-4xl md:text-5xl mb-6 text-foreground">{t("nav.news")}</h1>
-
-          {/* Inspirational Quote */}
-          <div className="max-w-3xl mx-auto mb-12">
-            <blockquote className="text-lg md:text-xl leading-relaxed text-muted-foreground italic">
-              "Детството не се връща, но се помни – ние правим всеки спомен специален."
-            </blockquote>
-          </div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card className="bg-white/90 backdrop-blur-sm">
-              <CardContent className="p-6 text-center">
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-4">
-                  <Calendar className="h-6 w-6 text-primary" />
+          {/* Featured Article */}
+          <div className="bg-white rounded-lg shadow-lg overflow-hidden mb-12">
+            <div className="aspect-video bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
+              <div className="text-center text-primary">
+                <Calendar className="h-16 w-16 mx-auto mb-4" />
+                <p className="text-lg font-medium">Коледно тържество 2024</p>
+              </div>
+            </div>
+            <div className="p-8">
+              <div className="flex items-center gap-4 mb-4">
+                <Badge variant="secondary">Празник</Badge>
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Calendar className="h-4 w-4" />
+                  15 декември 2024
                 </div>
-                <h3 className="font-serif font-bold text-2xl mb-2">50+</h3>
-                <p className="text-muted-foreground">събития годишно</p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-white/90 backdrop-blur-sm">
-              <CardContent className="p-6 text-center">
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-4">
-                  <Camera className="h-6 w-6 text-primary" />
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <User className="h-4 w-4" />
+                  Калина Панчева
                 </div>
-                <h3 className="font-serif font-bold text-2xl mb-2">1000+</h3>
-                <p className="text-muted-foreground">снимки в галерията</p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-white/90 backdrop-blur-sm">
-              <CardContent className="p-6 text-center">
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 mb-4">
-                  <Heart className="h-6 w-6 text-primary" />
-                </div>
-                <h3 className="font-serif font-bold text-2xl mb-2">10</h3>
-                <p className="text-muted-foreground">години спомени</p>
-              </CardContent>
-            </Card>
+              </div>
+              <h2 className="text-2xl font-bold text-primary mb-4">Подготовка за коледното тържество в пълен ход</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                Децата от всички възрастови групи активно се подготвят за традиционното коледно тържество. Очакват ни
+                песни, танци, театрални постановки и много изненади. Родителите са поканени да се присъединят към
+                празника на 15 декември от 18:00 часа.
+              </p>
+            </div>
           </div>
         </div>
       </div>

@@ -1,211 +1,286 @@
 "use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import type React from "react"
+
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Upload, FileText, Send, Info } from "lucide-react"
+import { Upload, Send } from "lucide-react"
 
 export function EnrollmentFormSection() {
+  const [formData, setFormData] = useState({
+    childName: "",
+    childAge: "",
+    childBirthDate: "",
+    parentName: "",
+    parentEmail: "",
+    parentPhone: "",
+    address: "",
+    previousEducation: "",
+    bulgarianLevel: "",
+    additionalInfo: "",
+    agreeTerms: false,
+  })
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    // Handle form submission
+    console.log("Enrollment form submitted:", formData)
+  }
+
+  const handleChange = (field: string, value: string | boolean) => {
+    setFormData((prev) => ({ ...prev, [field]: value }))
+  }
+
   return (
-    <section className="py-20 bg-background">
+    <section className="py-20 bg-white">
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="font-serif font-bold text-3xl md:text-4xl mb-4">Формуляр за записване</h2>
-            <p className="text-lg text-muted-foreground">
-              Моля, попълнете всички полета внимателно. Ще се свържем с вас в рамките на 24 часа.
-            </p>
+        <div className="grid lg:grid-cols-3 gap-12">
+          {/* Enrollment Form */}
+          <div className="lg:col-span-2">
+            <Card className="border-accent/20">
+              <CardHeader>
+                <CardTitle className="text-2xl text-primary">Формуляр за записване</CardTitle>
+                <p className="text-muted-foreground">
+                  Моля, попълнете всички задължителни полета за записване на вашето дете
+                </p>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* Child Information */}
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-semibold text-primary">Информация за детето</h3>
+
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="childName">Име на детето *</Label>
+                        <Input
+                          id="childName"
+                          value={formData.childName}
+                          onChange={(e) => handleChange("childName", e.target.value)}
+                          required
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="childAge">Възраст *</Label>
+                        <Select onValueChange={(value) => handleChange("childAge", value)}>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Изберете възраст" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="4">4 години</SelectItem>
+                            <SelectItem value="5">5 години</SelectItem>
+                            <SelectItem value="6">6 години</SelectItem>
+                            <SelectItem value="7">7 години</SelectItem>
+                            <SelectItem value="8">8 години</SelectItem>
+                            <SelectItem value="9">9 години</SelectItem>
+                            <SelectItem value="10">10 години</SelectItem>
+                            <SelectItem value="11">11 години</SelectItem>
+                            <SelectItem value="12">12 години</SelectItem>
+                            <SelectItem value="13">13 години</SelectItem>
+                            <SelectItem value="14">14 години</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="childBirthDate">Дата на раждане *</Label>
+                      <Input
+                        id="childBirthDate"
+                        type="date"
+                        value={formData.childBirthDate}
+                        onChange={(e) => handleChange("childBirthDate", e.target.value)}
+                        required
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="bulgarianLevel">Ниво на български език</Label>
+                      <Select onValueChange={(value) => handleChange("bulgarianLevel", value)}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Изберете ниво" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="beginner">Начинаещ</SelectItem>
+                          <SelectItem value="elementary">Елементарно</SelectItem>
+                          <SelectItem value="intermediate">Средно</SelectItem>
+                          <SelectItem value="advanced">Напреднало</SelectItem>
+                          <SelectItem value="native">Роден говорител</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  {/* Parent Information */}
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-semibold text-primary">Информация за родителя</h3>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="parentName">Име на родителя *</Label>
+                      <Input
+                        id="parentName"
+                        value={formData.parentName}
+                        onChange={(e) => handleChange("parentName", e.target.value)}
+                        required
+                      />
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="parentEmail">Имейл *</Label>
+                        <Input
+                          id="parentEmail"
+                          type="email"
+                          value={formData.parentEmail}
+                          onChange={(e) => handleChange("parentEmail", e.target.value)}
+                          required
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="parentPhone">Телефон *</Label>
+                        <Input
+                          id="parentPhone"
+                          value={formData.parentPhone}
+                          onChange={(e) => handleChange("parentPhone", e.target.value)}
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="address">Адрес</Label>
+                      <Textarea
+                        id="address"
+                        rows={2}
+                        value={formData.address}
+                        onChange={(e) => handleChange("address", e.target.value)}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Additional Information */}
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-semibold text-primary">Допълнителна информация</h3>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="previousEducation">Предишно образование на български</Label>
+                      <Textarea
+                        id="previousEducation"
+                        rows={3}
+                        placeholder="Опишете предишния опит с българския език..."
+                        value={formData.previousEducation}
+                        onChange={(e) => handleChange("previousEducation", e.target.value)}
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="additionalInfo">Допълнителни бележки</Label>
+                      <Textarea
+                        id="additionalInfo"
+                        rows={3}
+                        placeholder="Специални нужди, алергии, други важни детайли..."
+                        value={formData.additionalInfo}
+                        onChange={(e) => handleChange("additionalInfo", e.target.value)}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Document Upload */}
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-semibold text-primary">Документи</h3>
+                    <div className="border-2 border-dashed border-muted rounded-lg p-6 text-center">
+                      <Upload className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
+                      <p className="text-sm text-muted-foreground mb-2">
+                        Качете копие от документ за самоличност на детето
+                      </p>
+                      <Button variant="outline" type="button">
+                        Изберете файл
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Terms and Conditions */}
+                  <div className="flex items-center space-x-2">
+                    <Checkbox
+                      id="agreeTerms"
+                      checked={formData.agreeTerms}
+                      onCheckedChange={(checked) => handleChange("agreeTerms", checked as boolean)}
+                    />
+                    <Label htmlFor="agreeTerms" className="text-sm">
+                      Съгласен/на съм с условията за записване и обработка на лични данни *
+                    </Label>
+                  </div>
+
+                  <Button
+                    type="submit"
+                    className="w-full bg-primary hover:bg-primary/90"
+                    disabled={!formData.agreeTerms}
+                  >
+                    <Send className="mr-2 h-4 w-4" />
+                    Изпрати заявка за записване
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
           </div>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-serif text-2xl">Данни за записване</CardTitle>
-              <p className="text-muted-foreground">Всички полета, отбелязани със *, са задължителни</p>
-            </CardHeader>
-            <CardContent className="space-y-8">
-              {/* Student Information */}
-              <div>
-                <h3 className="font-serif font-semibold text-xl mb-4 flex items-center gap-2">
-                  <Info className="h-5 w-5 text-primary" />
-                  Данни за ученика
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="studentFirstName">Име на ученика *</Label>
-                    <Input id="studentFirstName" placeholder="Име" required />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="studentLastName">Фамилия на ученика *</Label>
-                    <Input id="studentLastName" placeholder="Фамилия" required />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="birthDate">Дата на раждане *</Label>
-                    <Input id="birthDate" type="date" required />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="ageGroup">Възрастова група *</Label>
-                    <Select>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Изберете група" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="preschool">Предучилищна (4-6 години)</SelectItem>
-                        <SelectItem value="grade1-4">1-4 клас</SelectItem>
-                        <SelectItem value="grade5-8">5-8 клас</SelectItem>
-                        <SelectItem value="grade9-12">9-12 клас</SelectItem>
-                        <SelectItem value="adult">Възрастни</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
+          {/* Sidebar Information */}
+          <div className="space-y-6">
+            <Card className="border-accent/20">
+              <CardHeader>
+                <CardTitle className="text-xl text-primary">Информация за записването</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <h4 className="font-semibold text-primary mb-2">Такси</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Месечна такса: 50 евро
+                    <br />
+                    Еднократна такса за записване: 25 евро
+                    <br />
+                    Включва всички учебни материали
+                  </p>
                 </div>
-              </div>
+                <div>
+                  <h4 className="font-semibold text-primary mb-2">Необходими документи</h4>
+                  <ul className="text-sm text-muted-foreground space-y-1">
+                    <li>• Копие от документ за самоличност</li>
+                    <li>• Медицинска справка (при необходимост)</li>
+                    <li>• Снимка на детето</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-primary mb-2">Срокове</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Записванията за новата учебна година започват от 1 юни. Местата са ограничени.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
 
-              {/* Parent Information */}
-              <div>
-                <h3 className="font-serif font-semibold text-xl mb-4">Данни за родителя/настойника</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="parentFirstName">Име на родителя *</Label>
-                    <Input id="parentFirstName" placeholder="Вашето име" required />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="parentLastName">Фамилия на родителя *</Label>
-                    <Input id="parentLastName" placeholder="Вашата фамилия" required />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="parentEmail">Имейл адрес *</Label>
-                    <Input id="parentEmail" type="email" placeholder="your.email@example.com" required />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="parentPhone">Телефон *</Label>
-                    <Input id="parentPhone" type="tel" placeholder="+357 XXX XXX" required />
-                  </div>
-                </div>
-                <div className="space-y-2 mt-4">
-                  <Label htmlFor="address">Адрес</Label>
-                  <Textarea id="address" placeholder="Пълен адрес в Кипър" className="min-h-[80px]" />
-                </div>
-              </div>
-
-              {/* Language Background */}
-              <div>
-                <h3 className="font-serif font-semibold text-xl mb-4">Езикова подготовка</h3>
-                <div className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="bulgarianLevel">Ниво на български език</Label>
-                    <Select>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Изберете ниво" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="native">Роден говорител</SelectItem>
-                        <SelectItem value="advanced">Напреднало</SelectItem>
-                        <SelectItem value="intermediate">Средно</SelectItem>
-                        <SelectItem value="beginner">Начинаещ</SelectItem>
-                        <SelectItem value="none">Без познания</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="previousEducation">Предишно образование на български</Label>
-                    <Textarea
-                      id="previousEducation"
-                      placeholder="Опишете предишния опит с българското образование (ако има такъв)"
-                      className="min-h-[80px]"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Document Upload */}
-              <div>
-                <h3 className="font-serif font-semibold text-xl mb-4 flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-primary" />
-                  Необходими документи
-                </h3>
-                <div className="space-y-4">
-                  <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-6 text-center">
-                    <Upload className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                    <p className="text-muted-foreground mb-2">Качете документите тук</p>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      Поддържани формати: PDF, JPG, PNG (макс. 5MB на файл)
-                    </p>
-                    <Button variant="outline">
-                      <Upload className="h-4 w-4 mr-2" />
-                      Избери файлове
-                    </Button>
-                  </div>
-                  <div className="text-sm text-muted-foreground">
-                    <p className="font-medium mb-2">Необходими документи:</p>
-                    <ul className="list-disc list-inside space-y-1">
-                      <li>Копие от свидетелство за раждане</li>
-                      <li>Копие от паспорт или лична карта</li>
-                      <li>Медицинска справка (за деца под 12 години)</li>
-                      <li>Академична справка (ако има предишно образование)</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              {/* Additional Information */}
-              <div>
-                <h3 className="font-serif font-semibold text-xl mb-4">Допълнителна информация</h3>
-                <div className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="specialNeeds">Специални нужди или алергии</Label>
-                    <Textarea
-                      id="specialNeeds"
-                      placeholder="Моля, опишете всякакви специални нужди, алергии или медицински състояния"
-                      className="min-h-[80px]"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="expectations">Очаквания от обучението</Label>
-                    <Textarea
-                      id="expectations"
-                      placeholder="Какви са вашите очаквания от обучението в нашето училище?"
-                      className="min-h-[80px]"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Terms and Conditions */}
-              <div className="space-y-4">
-                <div className="flex items-start space-x-2">
-                  <Checkbox id="terms" />
-                  <Label htmlFor="terms" className="text-sm leading-relaxed">
-                    Съгласявам се с{" "}
-                    <a href="#" className="text-primary hover:underline">
-                      правилата и условията
-                    </a>{" "}
-                    на училището и потвърждавам, че предоставената информация е вярна.
-                  </Label>
-                </div>
-                <div className="flex items-start space-x-2">
-                  <Checkbox id="newsletter" />
-                  <Label htmlFor="newsletter" className="text-sm">
-                    Желая да получавам новини и информация за дейностите на училището
-                  </Label>
-                </div>
-              </div>
-
-              {/* Submit Button */}
-              <div className="text-center pt-6">
-                <Button size="lg" className="px-12">
-                  <Send className="h-4 w-4 mr-2" />
-                  Изпрати заявка за записване
-                </Button>
-                <p className="text-sm text-muted-foreground mt-4">
-                  След изпращане на формуляра ще получите потвърждение на имейла си
+            <Card className="border-accent/20">
+              <CardHeader>
+                <CardTitle className="text-xl text-primary">Нужда от помощ?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Ако имате въпроси относно записването, не се колебайте да се свържете с нас.
                 </p>
-              </div>
-            </CardContent>
-          </Card>
+                <Button
+                  variant="outline"
+                  className="w-full border-primary text-primary hover:bg-primary hover:text-white bg-transparent"
+                >
+                  Свържете се с нас
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
     </section>

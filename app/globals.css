@@ -135,4 +135,19 @@
   .hero-gradient {
     background: linear-gradient(135deg, oklch(1 0 0) 0%, oklch(0.98 0.02 85) 50%, oklch(0.96 0.04 25) 100%);
   }
+
+  /* Particle animations */
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-20px) rotate(180deg);
+    }
+  }
+
+  .particle-float {
+    animation: float 6s ease-in-out infinite;
+  }
 }

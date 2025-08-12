@@ -7,9 +7,11 @@ export default function EnrollmentPage() {
   return (
     <main className="min-h-screen">
       <Navigation />
-      <EnrollmentHeroSection />
-      <EnrollmentFormSection />
-      <EnrollmentFaqSection />
+      <div className="pt-16">
+        <EnrollmentHeroSection />
+        <EnrollmentFormSection />
+        <EnrollmentFaqSection />
+      </div>
     </main>
   )
 }

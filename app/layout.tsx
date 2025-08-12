@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Montserrat, Raleway } from "next/font/google"
 import { LanguageProvider } from "@/lib/language-context"
+import { CyrillicParticles } from "@/components/cyrillic-particles"
 import "./globals.css"
 
 const montserrat = Montserrat({
@@ -34,7 +35,10 @@ export default function RootLayout({
   return (
     <html lang="bg" className={`${montserrat.variable} ${raleway.variable}`}>
       <body className="font-sans antialiased">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <CyrillicParticles />
+          <div className="relative z-10">{children}</div>
+        </LanguageProvider>
       </body>
     </html>
   )

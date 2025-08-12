@@ -1,181 +1,132 @@
 "use client"
 
-import { Card, CardContent, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Calendar, User, ArrowRight, ExternalLink } from "lucide-react"
+import { Calendar, User, ArrowRight } from "lucide-react"
+import Image from "next/image"
 
 export function NewsArticlesSection() {
   const articles = [
     {
       id: 1,
-      title: "Коледен празник 2024 - Магията на българските традиции",
-      excerpt:
-        "Нашите ученици представиха прекрасна коледна програма с традиционни песни, танци и театрални постановки.",
-      date: "15 декември 2024",
-      author: "Калина Панчева",
-      category: "Празници",
-      image: "/bulgarian-christmas-school.png",
+      title: "Успешно проведен изпит за ниво B2",
+      excerpt: "15 ученици от нашето училище успешно издържаха изпита по български език ниво B2",
+      date: "28 октомври 2024",
+      author: "Мария Петрова",
+      category: "Образование",
+      image: "/graduation-certificate-bg.png",
       featured: true,
     },
     {
       id: 2,
-      title: "Интервю с родители: Защо избрахме българското училище",
-      excerpt: "Семейство Петрови споделят своя опит и причините да запишат детето си в 'Родна стряха'.",
-      date: "8 декември 2024",
-      author: "Мария Димитрова",
-      category: "Интервюта",
-      image: "/bulgarian-family-interview.png",
-      featured: false,
+      title: "Ден на народните будители - тържествено честване",
+      excerpt: "Отбелязахме Деня на народните будители с рецитали и изложба за българските просветители",
+      date: "1 ноември 2024",
+      author: "Калина Панчева",
+      category: "Култура",
+      image: "/cyrillic-celebration.png",
     },
     {
       id: 3,
-      title: "Ден на славянската писменост - Празник на буквите",
-      excerpt: "Учениците отбелязаха 24 май с рецитали, изложба и викторина за Кирил и Методий.",
-      date: "24 май 2024",
-      author: "Анна Стоянова",
-      category: "Образование",
-      image: "/cyrillic-celebration.png",
-      featured: false,
+      title: "Нови партньорства с български училища в Европа",
+      excerpt: "Подписахме споразумения за сътрудничество с български училища в Германия и Великобритания",
+      date: "20 октомври 2024",
+      author: "Георги Иванов",
+      category: "Партньорства",
+      image: "/partnership-handshake.png",
     },
     {
       id: 4,
-      title: "Екскурзия до България - Връзката с родината",
-      excerpt: "Група от 25 ученици посетиха исторически места в България по програма 'Еразъм+'.",
-      date: "15 април 2024",
-      author: "Георги Николов",
-      category: "Екскурзии",
-      image: "/bulgaria-historical-trip.png",
-      featured: false,
+      title: "Мартенички работилница с родители",
+      excerpt: "Традиционна работилница за изработване на мартенички преди настъпването на пролетта",
+      date: "25 февруари 2024",
+      author: "Анна Димитрова",
+      category: "Традиции",
+      image: "/martenitsa-workshop-children.png",
     },
     {
       id: 5,
-      title: "Мартенски работилници - Традицията продължава",
-      excerpt: "Деца и родители заедно изработиха мартеници и се запознаха с българските пролетни обичаи.",
-      date: "1 март 2024",
-      author: "Елена Георгиева",
-      category: "Работилници",
-      image: "/martenitsa-workshop-children.png",
-      featured: false,
+      title: "Екскурзия до исторически места в България",
+      excerpt: "Организираме летна екскурзия до Велико Търново и Арбанаси за учениците от горните класове",
+      date: "15 февруари 2024",
+      author: "Петър Стоянов",
+      category: "Екскурзии",
+      image: "/bulgaria-historical-trip.png",
     },
     {
       id: 6,
-      title: "Успехи в B2 изпитите - Гордост за училището",
-      excerpt: "15 ученици успешно издържаха изпита за ниво B2 по български език в партньорство със СУ.",
-      date: "20 юни 2024",
-      author: "Калина Панчева",
-      category: "Постижения",
-      image: "/graduation-certificate-bg.png",
-      featured: false,
+      title: "Интервю с българско семейство в Кипър",
+      excerpt: "Разговор с родители за важността на запазването на българския език и традиции",
+      date: "10 февруари 2024",
+      author: "Елена Николова",
+      category: "Интервюта",
+      image: "/bulgarian-family-interview.png",
     },
   ]
 
-  const categories = ["Всички", "Празници", "Интервюта", "Образование", "Екскурзии", "Работилници", "Постижения"]
-
   return (
-    <section className="py-20 bg-background">
+    <section className="py-20 bg-white">
       <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          {/* Category Filter */}
-          <div className="flex flex-wrap gap-2 mb-12 justify-center">
-            {categories.map((category) => (
-              <Badge
-                key={category}
-                variant={category === "Всички" ? "default" : "outline"}
-                className="cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors px-4 py-2"
+        <div className="grid lg:grid-cols-3 gap-8">
+          {articles.map((article, index) => (
+            <Card
+              key={article.id}
+              className={`border-accent/20 hover:shadow-lg transition-shadow duration-300 ${
+                article.featured ? "lg:col-span-2 lg:row-span-2" : ""
+              }`}
+            >
+              <div
+                className={`aspect-video relative overflow-hidden rounded-t-lg ${
+                  article.featured ? "aspect-[16/10]" : ""
+                }`}
               >
-                {category}
-              </Badge>
-            ))}
-          </div>
-
-          {/* Featured Article */}
-          <Card className="mb-12 overflow-hidden">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
-              <div className="relative h-64 lg:h-auto">
-                <img
-                  src={articles[0].image || "/placeholder.svg"}
-                  alt={articles[0].title}
-                  className="w-full h-full object-cover"
+                <Image
+                  src={article.image || "/placeholder.svg"}
+                  alt={article.title}
+                  fill
+                  className="object-cover hover:scale-105 transition-transform duration-300"
                 />
-                <Badge className="absolute top-4 left-4">Актуално</Badge>
-              </div>
-              <CardContent className="p-8 flex flex-col justify-center">
-                <Badge variant="outline" className="w-fit mb-3">
-                  {articles[0].category}
-                </Badge>
-                <CardTitle className="font-serif text-2xl mb-4">{articles[0].title}</CardTitle>
-                <p className="text-muted-foreground mb-6 leading-relaxed">{articles[0].excerpt}</p>
-                <div className="flex items-center gap-4 text-sm text-muted-foreground mb-6">
-                  <div className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4" />
-                    <span>{articles[0].date}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <User className="h-4 w-4" />
-                    <span>{articles[0].author}</span>
-                  </div>
-                </div>
-                <Button className="w-fit">
-                  Прочети повече
-                  <ArrowRight className="h-4 w-4 ml-2" />
-                </Button>
-              </CardContent>
-            </div>
-          </Card>
-
-          {/* Articles Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {articles.slice(1).map((article) => (
-              <Card key={article.id} className="group hover:shadow-lg transition-all duration-300 overflow-hidden">
-                <div className="relative h-48">
-                  <img
-                    src={article.image || "/placeholder.svg"}
-                    alt={article.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <Badge variant="secondary" className="absolute top-3 left-3">
+                <div className="absolute top-4 left-4">
+                  <Badge variant="secondary" className="bg-white/90 text-primary">
                     {article.category}
                   </Badge>
                 </div>
-                <CardContent className="p-6">
-                  <CardTitle className="font-serif text-lg mb-3 line-clamp-2">{article.title}</CardTitle>
-                  <p className="text-muted-foreground text-sm mb-4 line-clamp-3">{article.excerpt}</p>
-                  <div className="flex items-center gap-3 text-xs text-muted-foreground mb-4">
-                    <div className="flex items-center gap-1">
-                      <Calendar className="h-3 w-3" />
-                      <span>{article.date}</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <User className="h-3 w-3" />
-                      <span>{article.author}</span>
-                    </div>
-                  </div>
-                  <Button variant="ghost" size="sm" className="p-0 h-auto">
-                    Прочети повече
-                    <ArrowRight className="h-3 w-3 ml-1" />
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          {/* Facebook Integration */}
-          <Card className="bg-gradient-to-r from-blue-50 to-blue-100 border-blue-200">
-            <CardContent className="p-8 text-center">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-500 text-white mb-6">
-                <ExternalLink className="h-8 w-8" />
               </div>
-              <h3 className="font-serif font-bold text-2xl mb-4">Последвайте ни във Facebook</h3>
-              <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-                Бъдете в крак с всички новини, събития и моменти от живота на училището в нашата Facebook страница.
-              </p>
-              <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
-                Отиди към Facebook
-                <ExternalLink className="h-4 w-4 ml-2" />
-              </Button>
-            </CardContent>
-          </Card>
+
+              <CardHeader className={article.featured ? "p-8" : "p-6"}>
+                <div className="flex items-center gap-4 mb-3 text-sm text-muted-foreground">
+                  <div className="flex items-center gap-1">
+                    <Calendar className="h-4 w-4" />
+                    {article.date}
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <User className="h-4 w-4" />
+                    {article.author}
+                  </div>
+                </div>
+                <CardTitle
+                  className={`text-primary hover:text-primary/80 transition-colors ${
+                    article.featured ? "text-2xl" : "text-lg"
+                  }`}
+                >
+                  {article.title}
+                </CardTitle>
+              </CardHeader>
+
+              <CardContent className={article.featured ? "px-8 pb-8" : "px-6 pb-6"}>
+                <p
+                  className={`text-muted-foreground leading-relaxed mb-4 ${article.featured ? "text-base" : "text-sm"}`}
+                >
+                  {article.excerpt}
+                </p>
+                <Button variant="ghost" className="p-0 h-auto text-primary hover:text-primary/80">
+                  Прочетете повече
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </div>
     </section>

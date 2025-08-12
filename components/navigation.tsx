@@ -1,89 +1,79 @@
 "use client"
 
-import { useLanguage } from "@/lib/language-context"
-import { LanguageSwitcher } from "@/components/language-switcher"
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-} from "@/components/ui/navigation-menu"
-import { Button } from "@/components/ui/button"
-import { Menu, X } from "lucide-react"
 import { useState } from "react"
 import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { Menu, GraduationCap } from "lucide-react"
+import { LanguageSwitcher } from "@/components/language-switcher"
+import { useLanguage } from "@/lib/language-context"
 
 export function Navigation() {
+  const [isOpen, setIsOpen] = useState(false)
   const { t } = useLanguage()
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
-  const navigationItems = [
-    { key: "nav.home", href: "/" },
-    { key: "nav.about", href: "/about" },
-    { key: "nav.education", href: "/education" },
-    { key: "nav.activities", href: "/activities" },
-    { key: "nav.news", href: "/news" },
-    { key: "nav.gallery", href: "/gallery" },
-    { key: "nav.enrollment", href: "/enrollment" },
-    { key: "nav.contact", href: "/contact" },
+  const navItems = [
+    { href: "/", label: t("nav.home") },
+    { href: "/about", label: t("nav.about") },
+    { href: "/education", label: t("nav.education") },
+    { href: "/activities", label: t("nav.activities") },
+    { href: "/news", label: t("nav.news") },
+    { href: "/gallery", label: t("nav.gallery") },
+    { href: "/enrollment", label: t("nav.enrollment") },
+    { href: "/contact", label: t("nav.contact") },
   ]
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-primary/95 backdrop-blur-sm border-b border-primary/20">
       <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-between">
+        <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <div className="h-8 w-8 rounded-full bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-sm">РС</span>
-            </div>
-            <span className="font-serif font-bold text-lg hidden sm:block">{t("school.name")}</span>
+          <Link href="/" className="flex items-center gap-2 text-white hover:text-accent transition-colors">
+            <GraduationCap className="h-8 w-8" />
+            <span className="font-serif font-bold text-lg hidden sm:block">Родна стряха</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-6">
-            <NavigationMenu>
-              <NavigationMenuList>
-                {navigationItems.map((item) => (
-                  <NavigationMenuItem key={item.key}>
-                    <Link href={item.href} legacyBehavior passHref>
-                      <NavigationMenuLink className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50">
-                        {t(item.key)}
-                      </NavigationMenuLink>
-                    </Link>
-                  </NavigationMenuItem>
-                ))}
-              </NavigationMenuList>
-            </NavigationMenu>
-            <LanguageSwitcher />
+          <div className="hidden lg:flex items-center gap-6">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-white hover:text-accent transition-colors font-medium text-sm"
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center space-x-2">
+          {/* Language Switcher */}
+          <div className="flex items-center gap-4">
             <LanguageSwitcher />
-            <Button variant="ghost" size="sm" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </Button>
+
+            {/* Mobile Menu */}
+            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+              <SheetTrigger asChild className="lg:hidden">
+                <Button variant="ghost" size="icon" className="text-white hover:text-accent hover:bg-white/10">
+                  <Menu className="h-6 w-6" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="bg-primary border-primary/20">
+                <div className="flex flex-col gap-4 mt-8">
+                  {navItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setIsOpen(false)}
+                      className="text-white hover:text-accent transition-colors font-medium text-lg py-2"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
-
-        {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <div className="md:hidden border-t py-4">
-            <div className="flex flex-col space-y-2">
-              {navigationItems.map((item) => (
-                <Link
-                  key={item.key}
-                  href={item.href}
-                  className="px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground rounded-md transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {t(item.key)}
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </nav>
   )

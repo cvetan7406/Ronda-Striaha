@@ -1,88 +1,91 @@
 "use client"
 
-import { useLanguage } from "@/lib/language-context"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Calendar, Sparkles, Gift, BookOpen, Flag, Plane } from "lucide-react"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Calendar, MapPin, Clock, ArrowRight } from "lucide-react"
 import Link from "next/link"
+import { useLanguage } from "@/lib/language-context"
 
 export function EventsPreviewSection() {
   const { t } = useLanguage()
 
-  const events = [
+  const upcomingEvents = [
     {
-      icon: Sparkles,
-      title: t("events.survachki"),
-      description: "Традиционна работилница за изработване на сурвачки",
-      color: "bg-red-500/10 text-red-600",
+      title: "Коледно тържество",
+      date: "15 декември 2024",
+      time: "18:00",
+      location: "Училищна зала",
+      description: "Традиционно коледно тържество с песни, танци и театрални постановки",
+      type: "Празник",
     },
     {
-      icon: Gift,
-      title: t("events.christmas"),
-      description: "Коледно тържество с песни, танци и подаръци",
-      color: "bg-green-500/10 text-green-600",
+      title: "Ден на народните будители",
+      date: "1 ноември 2024",
+      time: "17:00",
+      location: "Културен център",
+      description: "Честване на българските просветители с рецитали и изложба",
+      type: "Културно",
     },
     {
-      icon: BookOpen,
-      title: t("events.martenitsa"),
-      description: "Мартенски и великденски работилници",
-      color: "bg-pink-500/10 text-pink-600",
-    },
-    {
-      icon: Flag,
-      title: t("events.literacy"),
-      description: "Празнуване на българската писменост и култура",
-      color: "bg-blue-500/10 text-blue-600",
-    },
-    {
-      icon: Calendar,
-      title: t("events.national"),
-      description: "Отбелязване на важни национални дати",
-      color: "bg-purple-500/10 text-purple-600",
-    },
-    {
-      icon: Plane,
-      title: t("events.trips"),
-      description: "Образователни пътувания до България",
-      color: "bg-orange-500/10 text-orange-600",
+      title: "Мартенички работилница",
+      date: "25 февруари 2025",
+      time: "16:00",
+      location: "Класна стая 1",
+      description: "Изработване на традиционни мартенички с родители и деца",
+      type: "Работилница",
     },
   ]
 
   return (
-    <section className="py-20 bg-background">
+    <section className="py-20 bg-white">
       <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="font-serif font-bold text-3xl md:text-4xl mb-4">{t("events.title")}</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Богата програма от културни събития и образователни дейности през цялата година
-            </p>
-          </div>
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary mb-4">{t("events.title")}</h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Присъединете се към нашите събития и празници
+          </p>
+        </div>
 
-          {/* Events Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {events.map((event, index) => (
-              <Card key={index} className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                <CardHeader className="pb-3">
-                  <div className={`inline-flex items-center justify-center w-12 h-12 rounded-full ${event.color} mb-3`}>
-                    <event.icon className="h-6 w-6" />
+        <div className="grid md:grid-cols-3 gap-8 mb-12">
+          {upcomingEvents.map((event, index) => (
+            <Card key={index} className="border-accent/20 hover:shadow-lg transition-shadow duration-300">
+              <CardHeader>
+                <div className="flex items-center justify-between mb-2">
+                  <Badge variant="outline" className="border-primary/20 text-primary">
+                    {event.type}
+                  </Badge>
+                </div>
+                <CardTitle className="text-xl text-primary">{event.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3 mb-4">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Calendar className="h-4 w-4" />
+                    {event.date}
                   </div>
-                  <CardTitle className="font-serif text-lg">{event.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{event.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Clock className="h-4 w-4" />
+                    {event.time}
+                  </div>
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <MapPin className="h-4 w-4" />
+                    {event.location}
+                  </div>
+                </div>
+                <p className="text-muted-foreground text-sm leading-relaxed">{event.description}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
 
-          {/* Call to Action */}
-          <div className="text-center">
-            <Button asChild size="lg" className="px-8">
-              <Link href="/news">{t("nav.news")}</Link>
-            </Button>
-          </div>
+        <div className="text-center">
+          <Button asChild size="lg" className="bg-primary hover:bg-primary/90">
+            <Link href="/news">
+              Всички събития
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+          </Button>
         </div>
       </div>
     </section>

@@ -7,9 +7,11 @@ export default function NewsPage() {
   return (
     <main className="min-h-screen">
       <Navigation />
-      <NewsHeroSection />
-      <NewsArticlesSection />
-      <EventCalendarSection />
+      <div className="pt-16">
+        <NewsHeroSection />
+        <NewsArticlesSection />
+        <EventCalendarSection />
+      </div>
     </main>
   )
 }

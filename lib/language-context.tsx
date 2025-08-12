@@ -1,7 +1,6 @@
 "use client"
 
-import type React from "react"
-import { createContext, useContext, useState, useEffect } from "react"
+import { createContext, useContext, useState, type ReactNode } from "react"
 
 type Language = "bg" | "el"
 
@@ -23,65 +22,82 @@ const translations = {
     "nav.enrollment": "Записване",
     "nav.contact": "Контакти",
 
-    // School Info
-    "school.name": 'Българско училище „Родна стряха"',
-    "school.location": "Арадиппу, Атиену и Ксилофагу, Кипър",
-    "school.founded": "Дата на основаване: 3 октомври 2015 г.",
-    "school.director": "Създател и директор: Калина Панчева",
+    // Hero Section
+    "hero.welcome": "Добре дошли в българското училище „Родна стряха“ в Кипър!",
+    "hero.subtitle": "Тук пазим българския език, култура и дух – с любов, търпение и вдъхновение.",
+    "hero.learnMore": "Научете повече",
+    "hero.enroll": "Запишете детето си",
+    "hero.gallery": "Разгледайте галерията",
+
+    // Quick Info
+    "quickInfo.title": "Бързи факти",
+    "quickInfo.founded": "Основано",
+    "quickInfo.students": "Ученици",
+    "quickInfo.teachers": "Учители",
+    "quickInfo.years": "Години опит",
 
     // Mission
     "mission.title": "Нашата мисия",
-    "mission.text":
+    "mission.description":
       "Вече десет години градим опит и доверие в преподаването на български език – както като първи, така и като чужд език. Нашата цел е не само да обучаваме, но и да предаваме любов към българската култура, история и традиции.",
 
-    // Students
-    "students.title": "Нашите ученици",
-    "students.text":
-      "През годините стотици деца от български семейства и смесени бракове са преминали през нашето училище. В игри и забавления те усвояват не само езика, но и:",
-    "students.dances": "български народни танци",
-    "students.traditions": "обичаи и традиции",
-    "students.history": "история и география на България",
+    // About
+    "about.title": "За нас",
+    "about.description":
+      "Училище „Родна стряха“ е основано през 2004 г. с мисията да запази българския език и културната идентичност сред нашите деца в Кипър. Днес сме най-голямото българско училище на острова и гордо издигаме знамето на знанието, традицията и духовността.",
+    "about.history": "История на училището",
+    "about.team": "Нашият екип",
 
     // Education
-    "education.title": "Образователни постижения",
-    "education.preparation": "От учебната 2018/2019 г. предлагаме подготовка за кандидат-студенти.",
-    "education.exam":
-      "През 2019 г. станахме едно от първите неделни училища в чужбина, провеждащи изпит за ниво B2 по български език – съвместно с Департамента за езиково обучение на Софийски университет.",
-    "education.curriculum":
-      "Работим по актуалния учебен план на МОН и с одобрени учебници, което улеснява учениците, които се завръщат в България.",
+    "education.title": "Образование",
+    "education.description":
+      "В „Родна стряха“ образованието съчетава традиционни и модерни методи. Работим с грижа за всяко дете – и най-важното: с любов.",
+    "education.preschool": "Предучилищна възраст",
+    "education.primary": "Начално образование",
+    "education.secondary": "Основно образование",
 
-    // Training
-    "training.title": "Обучение и подкрепа",
-    "training.methods":
-      "Интерактивни уроци и иновативни методи, съчетани с усмихнат и квалифициран персонал, за да постигнем оптимален баланс и отлични резултати.",
-    "training.groups": "Малки групи и индивидуален подход към всеки ученик.",
-    "training.ages": "Детски групи от 4-годишна възраст, обучение до 12. клас и подготовка на кандидат-студенти.",
-    "training.remote": "Възможност за дистанционно обучение за ученици от по-отдалечени райони.",
+    // Contact
+    "contact.title": "Контакти",
+    "contact.address": "Адрес",
+    "contact.phone": "Телефон",
+    "contact.email": "Имейл",
+    "contact.form.title": "Свържете се с нас",
+    "contact.form.name": "Име",
+    "contact.form.email": "Имейл",
+    "contact.form.subject": "Тема",
+    "contact.form.message": "Съобщение",
+    "contact.form.send": "Изпрати",
+
+    // Enrollment
+    "enrollment.title": "Записване",
+    "enrollment.description":
+      "Искате ли детето ви да учи на български, дори далеч от родината? В „Родна стряха“ то ще бъде посрещнато със знания, топлота и грижа.",
+    "enrollment.form.title": "Формуляр за записване",
+    "enrollment.form.childName": "Име на детето",
+    "enrollment.form.childAge": "Възраст на детето",
+    "enrollment.form.parentName": "Име на родителя",
+    "enrollment.form.parentEmail": "Имейл на родителя",
+    "enrollment.form.parentPhone": "Телефон на родителя",
+    "enrollment.form.submit": "Изпрати заявка",
+
+    // News
+    "news.title": "Новини и събития",
+    "news.readMore": "Прочетете повече",
+    "news.latest": "Последни новини",
+
+    // Gallery
+    "gallery.title": "Галерия",
+    "gallery.firstDay": "Първи учебен ден",
+    "gallery.christmas": "Коледно тържество",
+    "gallery.awakening": "Ден на народните будители",
+    "gallery.easter": "Великденски работилници",
 
     // Events
-    "events.title": "Празници и инициативи",
-    "events.survachki": "Работилница за сурвачки",
-    "events.christmas": "Коледен празник",
-    "events.martenitsa": "Първомартенска и Великденска работилница",
-    "events.literacy": "Ден на славянската писменост и култура",
-    "events.national": "Отбелязване на национални празници",
-    "events.trips": 'Обучителни маршрути в България по програми на МОН и „Еразъм+"',
+    "events.title": "Предстоящи събития",
+    "events.subscribe": "Абонирайте се за новини",
 
-    // Partnerships
-    "partnerships.title": "Партньорства и подкрепа",
-    "partnerships.ministry": "Министерство на образованието и науката на РБ",
-    "partnerships.association": "Асоциацията на българските училища в чужбина",
-    "partnerships.universities": "и още над 20 университета, участващи в наши инициативи",
-
-    // Legal
-    "legal.title": "Правна основа",
-    "legal.text": "Училището работи по Постановление № 90 на Министерски съвет на Република България.",
-
-    // Common
-    "learn.more": "Научи повече",
-    "enroll.child": "Запиши детето си",
-    "view.gallery": "Виж галерията",
-    "contact.us": "Свържи се с нас",
+    // Footer
+    "footer.rights": "Всички права запазени",
   },
   el: {
     // Navigation
@@ -94,95 +110,95 @@ const translations = {
     "nav.enrollment": "Εγγραφή",
     "nav.contact": "Επικοινωνία",
 
-    // School Info
-    "school.name": 'Βουλγαρικό Σχολείο "Rodna Striha"',
-    "school.location": "Αραδίππου, Αθηένου και Ξυλοφάγου, Κύπρος",
-    "school.founded": "Ημερομηνία ίδρυσης: 3 Οκτωβρίου 2015",
-    "school.director": "Ιδρυτής και διευθυντής: Καλίνα Πάντσεβα",
+    // Hero Section
+    "hero.welcome": "Καλώς ήρθατε στο βουλγαρικό σχολείο «Rodna Striha» στην Κύπρο!",
+    "hero.subtitle": "Εδώ διατηρούμε τη βουλγαρική γλώσσα, πολιτισμό και πνεύμα – με αγάπη, υπομονή και έμπνευση.",
+    "hero.learnMore": "Μάθετε περισσότερα",
+    "hero.enroll": "Εγγράψτε το παιδί σας",
+    "hero.gallery": "Δείτε τη γκαλερί",
+
+    // Quick Info
+    "quickInfo.title": "Γρήγορα στοιχεία",
+    "quickInfo.founded": "Ιδρύθηκε",
+    "quickInfo.students": "Μαθητές",
+    "quickInfo.teachers": "Δάσκαλοι",
+    "quickInfo.years": "Χρόνια εμπειρίας",
 
     // Mission
     "mission.title": "Η αποστολή μας",
-    "mission.text":
-      "Εδώ και δέκα χρόνια χτίζουμε εμπειρία και εμπιστοσύνη στη διδασκαλία της βουλγαρικής γλώσσας - τόσο ως μητρική όσο και ως ξένη γλώσσα. Στόχος μας δεν είναι μόνο να διδάσκουμε, αλλά και να μεταδίδουμε την αγάπη για τον βουλγαρικό πολιτισμό, την ιστορία και τις παραδόσεις.",
+    "mission.description":
+      "Εδώ και δέκα χρόνια χτίζουμε εμπειρία και εμπιστοσύνη στη διδασκαλία της βουλγαρικής γλώσσας – τόσο ως μητρική όσο και ως ξένη γλώσσα. Στόχος μας είναι όχι μόνο να διδάσκουμε, αλλά και να μεταδίδουμε την αγάπη για τον βουλγαρικό πολιτισμό, την ιστορία και τις παραδόσεις.",
 
-    // Students
-    "students.title": "Οι μαθητές μας",
-    "students.text":
-      "Με τα χρόνια εκατοντάδες παιδιά από βουλγαρικές οικογένειες και μικτούς γάμους έχουν περάσει από το σχολείο μας. Μέσα από παιχνίδια και διασκέδαση μαθαίνουν όχι μόνο τη γλώσσα, αλλά και:",
-    "students.dances": "βουλγαρικούς λαϊκούς χορούς",
-    "students.traditions": "έθιμα και παραδόσεις",
-    "students.history": "ιστορία και γεωγραφία της Βουλγαρίας",
+    // About
+    "about.title": "Σχετικά με εμάς",
+    "about.description":
+      "Το σχολείο «Rodna Striha» ιδρύθηκε το 2004 με την αποστολή να διατηρήσει τη βουλγαρική γλώσσα και την πολιτιστική ταυτότητα μεταξύ των παιδιών μας στην Κύπρο. Σήμερα είμαστε το μεγαλύτερο βουλγαρικό σχολείο στο νησί και υψώνουμε με περηφάνια τη σημαία της γνώσης, της παράδοσης και της πνευματικότητας.",
+    "about.history": "Ιστορία του σχολείου",
+    "about.team": "Η ομάδα μας",
 
     // Education
-    "education.title": "Εκπαιδευτικά επιτεύγματα",
-    "education.preparation": "Από το ακαδημαϊκό έτος 2018/2019 προσφέρουμε προετοιμασία για υποψήφιους φοιτητές.",
-    "education.exam":
-      "Το 2019 γίναμε ένα από τα πρώτα κυριακάτικα σχολεία στο εξωτερικό που διεξάγει εξετάσεις επιπέδου B2 στη βουλγαρική γλώσσα - σε συνεργασία με το Τμήμα Γλωσσικής Εκπαίδευσης του Πανεπιστημίου της Σόφιας.",
-    "education.curriculum":
-      "Εργαζόμαστε με το τρέχον αναλυτικό πρόγραμμα του Υπουργείου Παιδείας και με εγκεκριμένα εγχειρίδια, κάτι που διευκολύνει τους μαθητές που επιστρέφουν στη Βουλγαρία.",
+    "education.title": "Εκπαίδευση",
+    "education.description":
+      "Στο «Rodna Striha» η εκπαίδευση συνδυάζει παραδοσιακές και σύγχρονες μεθόδους. Εργαζόμαστε με φροντίδα για κάθε παιδί – και το πιο σημαντικό: με αγάπη.",
+    "education.preschool": "Προσχολική ηλικία",
+    "education.primary": "Πρωτοβάθμια εκπαίδευση",
+    "education.secondary": "Δευτεροβάθμια εκπαίδευση",
 
-    // Training
-    "training.title": "Εκπαίδευση και υποστήριξη",
-    "training.methods":
-      "Διαδραστικά μαθήματα και καινοτόμες μέθοδοι, σε συνδυασμό με χαμογελαστό και καταρτισμένο προσωπικό, για να επιτύχουμε βέλτιστη ισορροπία και εξαιρετικά αποτελέσματα.",
-    "training.groups": "Μικρές ομάδες και ατομική προσέγγιση σε κάθε μαθητή.",
-    "training.ages": "Παιδικές ομάδες από 4 ετών, εκπαίδευση έως την 12η τάξη και προετοιμασία υποψήφιων φοιτητών.",
-    "training.remote": "Δυνατότητα εξ αποστάσεως εκπαίδευσης για μαθητές από πιο απομακρυσμένες περιοχές.",
+    // Contact
+    "contact.title": "Επικοινωνία",
+    "contact.address": "Διεύθυνση",
+    "contact.phone": "Τηλέφωνο",
+    "contact.email": "Email",
+    "contact.form.title": "Επικοινωνήστε μαζί μας",
+    "contact.form.name": "Όνομα",
+    "contact.form.email": "Email",
+    "contact.form.subject": "Θέμα",
+    "contact.form.message": "Μήνυμα",
+    "contact.form.send": "Αποστολή",
+
+    // Enrollment
+    "enrollment.title": "Εγγραφή",
+    "enrollment.description":
+      "Θέλετε το παιδί σας να μάθει βουλγαρικά, ακόμα και μακριά από την πατρίδα; Στο «Rodna Striha» θα υποδεχτεί με γνώσεις, ζεστασιά και φροντίδα.",
+    "enrollment.form.title": "Φόρμα εγγραφής",
+    "enrollment.form.childName": "Όνομα παιδιού",
+    "enrollment.form.childAge": "Ηλικία παιδιού",
+    "enrollment.form.parentName": "Όνομα γονέα",
+    "enrollment.form.parentEmail": "Email γονέα",
+    "enrollment.form.parentPhone": "Τηλέφωνο γονέα",
+    "enrollment.form.submit": "Υποβολή αίτησης",
+
+    // News
+    "news.title": "Νέα και εκδηλώσεις",
+    "news.readMore": "Διαβάστε περισσότερα",
+    "news.latest": "Τελευταία νέα",
+
+    // Gallery
+    "gallery.title": "Γκαλερί",
+    "gallery.firstDay": "Πρώτη μέρα σχολείου",
+    "gallery.christmas": "Χριστουγεννιάτικη γιορτή",
+    "gallery.awakening": "Ημέρα των εθνικών αφυπνιστών",
+    "gallery.easter": "Πασχαλινά εργαστήρια",
 
     // Events
-    "events.title": "Γιορτές και πρωτοβουλίες",
-    "events.survachki": "Εργαστήριο για survachki",
-    "events.christmas": "Χριστουγεννιάτικη γιορτή",
-    "events.martenitsa": "Εργαστήριο Μαρτίου και Πάσχα",
-    "events.literacy": "Ημέρα Σλαβικής Γραμματείας και Πολιτισμού",
-    "events.national": "Εορτασμός εθνικών εορτών",
-    "events.trips": 'Εκπαιδευτικές διαδρομές στη Βουλγαρία μέσω προγραμμάτων του Υπουργείου Παιδείας και "Erasmus+"',
+    "events.title": "Επερχόμενες εκδηλώσεις",
+    "events.subscribe": "Εγγραφείτε για ενημερώσεις",
 
-    // Partnerships
-    "partnerships.title": "Συνεργασίες και υποστήριξη",
-    "partnerships.ministry": "Υπουργείο Παιδείας και Επιστημών της Βουλγαρίας",
-    "partnerships.association": "Σύνδεσμος Βουλγαρικών Σχολείων στο Εξωτερικό",
-    "partnerships.universities": "και άλλα πάνω από 20 πανεπιστήμια που συμμετέχουν στις πρωτοβουλίες μας",
-
-    // Legal
-    "legal.title": "Νομική βάση",
-    "legal.text":
-      "Το σχολείο λειτουργεί σύμφωνα με το Διάταγμα αρ. 90 του Υπουργικού Συμβουλίου της Δημοκρατίας της Βουλγαρίας.",
-
-    // Common
-    "learn.more": "Μάθετε περισσότερα",
-    "enroll.child": "Εγγράψτε το παιδί σας",
-    "view.gallery": "Δείτε τη γκαλερί",
-    "contact.us": "Επικοινωνήστε μαζί μας",
+    // Footer
+    "footer.rights": "Όλα τα δικαιώματα διατηρούνται",
   },
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>("bg")
 
-  useEffect(() => {
-    const saved = localStorage.getItem("language") as Language
-    if (saved && (saved === "bg" || saved === "el")) {
-      setLanguage(saved)
-    }
-  }, [])
-
-  const handleSetLanguage = (lang: Language) => {
-    setLanguage(lang)
-    localStorage.setItem("language", lang)
-  }
-
   const t = (key: string): string => {
-    return translations[language][key] || key
+    return translations[language][key as keyof (typeof translations)[typeof language]] || key
   }
 
-  return (
-    <LanguageContext.Provider value={{ language, setLanguage: handleSetLanguage, t }}>
-      {children}
-    </LanguageContext.Provider>
-  )
+  return <LanguageContext.Provider value={{ language, setLanguage, t }}>{children}</LanguageContext.Provider>
 }
 
 export function useLanguage() {
