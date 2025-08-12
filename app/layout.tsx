@@ -1,10 +1,29 @@
-import type { Metadata } from 'next'
-import './globals.css'
+import type React from "react"
+import type { Metadata } from "next"
+import { Montserrat, Raleway } from "next/font/google"
+import { LanguageProvider } from "@/lib/language-context"
+import "./globals.css"
+
+const montserrat = Montserrat({
+  subsets: ["latin", "cyrillic"],
+  display: "swap",
+  variable: "--font-montserrat",
+})
+
+const raleway = Raleway({
+  subsets: ["latin", "cyrillic"],
+  display: "swap",
+  variable: "--font-raleway",
+})
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.dev',
+  title: 'Българско училище „Родна стряха" | Bulgarian School "Rodna Striha" Cyprus',
+  description:
+    "Българско училище в Кипър за запазване на българския език, култура и традиции. Bulgarian school in Cyprus preserving Bulgarian language, culture and traditions.",
+  keywords: "българско училище, Кипър, български език, култура, традиции, Bulgarian school, Cyprus",
+  authors: [{ name: "Калина Панчева" }],
+  creator: 'Българско училище „Родна стряха"',
+    generator: 'v0.dev'
 }
 
 export default function RootLayout({
@@ -13,8 +32,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="bg" className={`${montserrat.variable} ${raleway.variable}`}>
+      <body className="font-sans antialiased">
+        <LanguageProvider>{children}</LanguageProvider>
+      </body>
     </html>
   )
 }
